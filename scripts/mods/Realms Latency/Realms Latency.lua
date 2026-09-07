@@ -1,7 +1,7 @@
 --[[
 	Name: Realms Latency
 	Author: Wobin
-	Date: 01/09/2026
+	Date: 07/09/2026
 	Repository: https://github.com/Wobin/Realms-Latency
 
 	Fork of ArtificialLatency 1.0.1 by SPEED-PRIEST.
@@ -221,13 +221,26 @@ mod:hook("PlayerUnitSpawnManager", "owner", function (func, self, unit)
 end)
 
 mod:hook("PlayerUnitSpawnManager", "_spawn", function (func, self, player, position, rotation, ...)
-	if player ~= nil and player == impersonated_player and rotation ~= nil then
-		player:set_orientation(Quaternion_yaw(rotation), Quaternion_pitch(rotation), 0)
+	if player ~= nil and (player == impersonated_player or player == local_human_player()) then
+		stop_impersonating()
+
+		if mod.settings.latency_ms > 0 then
+			suppressed_frames = SUPPRESSION_FRAMES
+		end
 	else
 		log_guard("F1", player)
 	end
 
 	return func(self, player, position, rotation, ...)
+end)
+
+mod:hook("FlyingCompanionMovementExtension", "init", function (func, self, ...)
+	if mod.settings.latency_ms > 0 then
+		stop_impersonating()
+		suppressed_frames = SUPPRESSION_FRAMES
+	end
+
+	return func(self, ...)
 end)
 
 mod:hook(PlayerMovement, "_teleport", function (func, player_unit, position, rotation, ...)
