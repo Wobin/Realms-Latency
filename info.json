@@ -1,0 +1,20 @@
+{
+	"name": "Realms Latency",
+	"description": "Applies lag compensation to your own character while you host, so solo and Realms play feel like being a client online",
+	"version": "1.0.0",
+	"author": "Wobin",
+	"homepage": "https://www.nexusmods.com/warhammer40kdarktide/mods/1264",
+	"source": "https://github.com/Wobin/Realms-Latency",
+	"funding": {
+		"kofi": "https://ko-fi.com/wobin_dwonderdog",
+		"paypal": "https://paypal.me/wobindwonderdog"
+	},
+	"nexusId": "1264",
+	"order": {
+		"require": [],
+		"this_after": [
+			"Realms"
+		],
+		"this_before": []
+	}
+}
