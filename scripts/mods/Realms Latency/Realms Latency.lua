@@ -1,7 +1,7 @@
 --[[
 	Name: Realms Latency
 	Author: Wobin
-	Date: 07/09/2026
+	Date: 08/12/2026
 	Repository: https://github.com/Wobin/Realms-Latency
 
 	Fork of ArtificialLatency 1.0.1 by SPEED-PRIEST.
@@ -265,6 +265,26 @@ mod:hook_safe("FxSystem", "trigger_vfx", function (self, vfx_name, position, opt
 	local source_id = wwise_world:make_auto_source(position)
 
 	wwise_world:trigger_resource_event(scope_reflection_timing_sfx, source_id, 1)
+end)
+
+mod:hook("EffectTemplatesHandler", "_start_template_effect", function (func, self, ...)
+	local player = impersonated_player
+
+	if player == nil then
+		return func(self, ...)
+	end
+
+	player.remote = nil
+
+	local ok, result = pcall(func, self, ...)
+
+	player.remote = true
+
+	if not ok then
+		error(result, 0)
+	end
+
+	return result
 end)
 
 mod:hook(InteracteeExtension, "started", function (func, self, interactor_unit)
